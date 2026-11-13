@@ -60,7 +60,57 @@ Category 1 ── N Book 1 ── N Thread 1 ── N Comment
 - **Commit 메시지** : `type: 내용` (feat, fix, docs, refactor, test, chore)
   - 하나의 기능/수정이 완료되어 동작을 확인한 시점에 commit
 
-<!-- TODO: GitLab commit 내역 스크린샷, 요구사항별 실행 결과 캡처 추가 -->
+<!-- TODO: GitLab commit 내역 스크린샷 추가 -->
+
+## 실행 결과
+
+### F807 category_list
+![F807](images/F807_category_list.png)
+
+### F808 book_list
+![F808](images/F808_book_list.png)
+
+### F809 book_detail
+![F809](images/F809_book_detail.png)
+
+### F810 thread_list
+![F810](images/F810_thread_list.png)
+
+### F811 thread_detail
+- GET
+![F811 GET](images/F811_thread_detail_GET.png)
+- PUT
+![F811 PUT](images/F811_thread_detail_PUT.png)
+- DELETE
+![F811 DELETE](images/F811_thread_detail_DELETE.png)
+
+### F812 create_thread
+- POST
+![F812 POST](images/F812_create_thread_POST.png)
+- GET → 405
+![F812 405](images/F812_create_thread_GET_405.png)
+
+### F813 create_comment
+- POST
+![F813 POST](images/F813_create_comment_POST.png)
+- GET → 405
+![F813 405](images/F813_create_comment_GET_405.png)
+
+### F814 comment_detail
+- GET
+![F814 GET](images/F814_comment_detail_GET.png)
+- PUT
+![F814 PUT](images/F814_comment_detail_PUT.png)
+- DELETE
+![F814 DELETE](images/F814_comment_detail_DELETE.png)
+
+### F815 도서 검색 (심화)
+- `?q=데미안`
+![F815 데미안](images/F815_search_demian.png)
+- `?q=한강`
+![F815 한강](images/F815_search_hangang.png)
+- `?q=` (검색어 없음)
+![F815 empty](images/F815_search_empty.png)
 
 ## 학습 내용
 
