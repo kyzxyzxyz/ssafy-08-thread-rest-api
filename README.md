@@ -1,0 +1,74 @@
+# 08-pjt : DB 설계를 활용한 REST API 설계
+
+AI 기반 도서 분석과 창작 지원 통합 솔루션 서비스의 도서 커뮤니티 API 서버 (Django 5.2 + DRF)
+
+## 실행 방법
+
+```bash
+python -m venv venv
+source venv/Scripts/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py loaddata categories.json books.json threads.json comments.json
+python manage.py runserver
+```
+
+테스트: `python manage.py test books`
+
+## 모델 (ERD)
+
+```
+Category 1 ── N Book 1 ── N Thread 1 ── N Comment
+```
+
+| 모델 | 필드 |
+| --- | --- |
+| Category | name |
+| Book | category(FK), title, description, isbn, cover, publisher, pub_date, author, customer_review_rank |
+| Thread | book(FK), title, content, reading_date, created_at, updated_at |
+| Comment | thread(FK), content, created_at, updated_at |
+
+## API 명세 (`/api/v1/`)
+
+| 번호 | view | URL | Method | 설명 |
+| --- | --- | --- | --- | --- |
+| F807 | category_list | `categories/` | GET | 전체 카테고리 (id, name) |
+| F808 | book_list | `books/` | GET | 전체 도서 (id, title, author, isbn, cover) |
+| F809 | book_detail | `books/<book_pk>/` | GET | 단일 도서 + 카테고리, 게시글 목록, 게시글 수 |
+| F810 | thread_list | `threads/` | GET | 전체 게시글 (id, title, 도서 제목) |
+| F811 | thread_detail | `threads/<thread_pk>/` | GET / PUT / DELETE | 게시글 + 도서 제목, 댓글 목록, 댓글 수 / 수정 / 삭제 |
+| F812 | create_thread | `books/<book_pk>/threads/` | POST | 게시글 생성 (title, content, reading_date) |
+| F813 | create_comment | `threads/<thread_pk>/comments/` | POST | 댓글 생성 (content) |
+| F814 | comment_detail | `comments/<comment_pk>/` | GET / PUT / DELETE | 댓글 + 게시글 제목 / 수정 / 삭제 |
+| F815 | book_search | `books/search/?q=<검색어>` | GET | 제목·저자 검색, 검색어 없으면 400 + 안내 메시지 |
+
+- 허용되지 않은 Method 요청은 `@api_view`에 의해 **405** 응답 (NF803)
+- 존재하지 않는 리소스는 **404**, 유효하지 않은 데이터는 **400**
+- 생성 **201**, 삭제 **204**
+- 브라우저 요청 시 DRF Browsable API(HTML), API 클라이언트 요청 시 JSON 반환
+
+### URL 설계 의도
+- 자원은 복수형 명사(`books`, `threads`, `comments`)로, 동작은 HTTP Method로 표현
+- 게시글은 도서에, 댓글은 게시글에 종속되므로 생성 시 부모 자원을 경로에 포함 (`books/1/threads/`)
+- 검색은 자원 식별이 아닌 필터링이므로 query string(`?q=`) 사용
+
+## 협업 원칙 (NF801)
+
+- **Branch 전략** : GitHub Flow 기반
+  - `master` : 배포 가능한 안정 버전
+  - `feature/<기능명>` : 기능 단위 개발 후 Merge Request로 병합
+- **Commit 메시지** : `type: 내용` (feat, fix, docs, refactor, test, chore)
+  - 하나의 기능/수정이 완료되어 동작을 확인한 시점에 commit
+
+<!-- TODO: GitLab commit 내역 스크린샷, 요구사항별 실행 결과 캡처 추가 -->
+
+## 학습 내용
+
+- `@api_view`로 허용 Method를 제한하고 DRF가 405를 자동 응답하는 방식
+- `ModelSerializer`의 중첩 serializer, `source='threads.count'` 등을 이용한 역참조 데이터 표현
+- `read_only` 필드와 `serializer.save(book=book)`으로 FK를 URL에서 주입하는 패턴
+- 상황별 HTTP 상태 코드(200/201/204/400/404/405) 선택
+
+## 느낀 점
+
+<!-- TODO: 팀원별 느낀 점 작성 -->
