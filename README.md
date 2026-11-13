@@ -60,7 +60,9 @@ Category 1 ── N Book 1 ── N Thread 1 ── N Comment
 - **Commit 메시지** : `type: 내용` (feat, fix, docs, refactor, test, chore)
   - 하나의 기능/수정이 완료되어 동작을 확인한 시점에 commit
 
-<!-- TODO: GitLab commit 내역 스크린샷 추가 -->
+### Commit 내역
+
+![GitLab commit 내역](images/git_commits.png)
 
 ## 실행 결과
 
